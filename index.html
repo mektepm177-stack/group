@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<title>Робот топқа бөлу</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: radial-gradient(circle, #0b0f1a, #000);
+    color: white;
+}
+
+/* TOP */
+.top {
+    padding: 15px;
+    background: #111827;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+input {
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    outline: none;
+}
+
+button {
+    padding: 8px 12px;
+    background: #00d4ff;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* GROUPS */
+.groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    padding: 10px;
+}
+
+/* CARD */
+.group {
+    background: #111;
+    border-radius: 10px;
+    padding: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ROBOT BG */
+.group::before {
+    content: "🤖";
+    position: absolute;
+    font-size: 90px;
+    opacity: 0.08;
+    right: 10px;
+    bottom: 10px;
+}
+
+/* TITLE */
+.group-title {
+    width: 100%;
+    padding: 6px;
+    border-radius: 5px;
+    border: none;
+    margin-bottom: 10px;
+}
+
+/* STUDENT */
+.student {
+    background: #1f2937;
+    margin: 5px 0;
+    padding: 6px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.robot {
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+    <input id="names" placeholder="Оқушылар (үтірмен)">
+    <input id="groupCount" type="number" placeholder="Топ саны">
+    <button onclick="makeGroups()">БӨЛУ 🤖</button>
+</div>
+
+<div class="groups" id="groups"></div>
+
+<script>
+
+function makeGroups() {
+
+    let names = document.getElementById("names").value
+        .split(",")
+        .map(n => n.trim())
+        .filter(n => n !== "");
+
+    let count = parseInt(document.getElementById("groupCount").value);
+
+    if (!names.length || !count) return;
+
+    // 🔀 араластыру
+    names.sort(() => Math.random() - 0.5);
+
+    // ⚖️ тең топ жасау
+    let groups = Array.from({ length: count }, () => []);
+
+    names.forEach((name, i) => {
+        groups[i % count].push(name);
+    });
+
+    render(groups);
+}
+
+function render(groups) {
+
+    let box = document.getElementById("groups");
+    box.innerHTML = "";
+
+    groups.forEach((group, i) => {
+
+        let card = document.createElement("div");
+        card.className = "group";
+
+        // 🏷 топ аты
+        let title = document.createElement("input");
+        title.className = "group-title";
+        title.placeholder = "Топ атауы (Robot " + (i+1) + ")";
+
+        card.appendChild(title);
+
+        // 👤 оқушылар
+        group.forEach(name => {
+
+            let div = document.createElement("div");
+            div.className = "student";
+
+            div.innerHTML = `
+                <span class="robot">🤖</span>
+                <span>${name}</span>
+            `;
+
+            card.appendChild(div);
+        });
+
+        box.appendChild(card);
+    });
+}
+
+</script>
+
+</body>
+</html>
